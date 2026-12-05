@@ -29,11 +29,11 @@
 
   function spawn() {
     var angle = Math.PI * (0.14 + Math.random() * 0.12);
-    var speed = 9 + Math.random() * 6;
+    var speed = 7 + Math.random() * 5;
     stars.push({
-      x: Math.random() * W * 0.8 + W * 0.1, y: Math.random() * H * 0.35,
+      x: Math.random() * W * 0.8 + W * 0.1, y: Math.random() * H * 0.5,
       vx: Math.cos(angle) * speed * (Math.random() < 0.5 ? 1 : -1), vy: Math.sin(angle) * speed,
-      len: 90 + Math.random() * 90, life: 0, max: 55 + Math.random() * 25,
+      len: 160 + Math.random() * 140, life: 0, max: 70 + Math.random() * 30,
       c: ['255,122,61', '77,141,255', '94,234,212'][Math.floor(Math.random() * 3)]
     });
   }
@@ -42,7 +42,7 @@
     running = false;
     if (document.hidden || isLight()) { ctx.clearRect(0, 0, W, H); stars.length = 0; return; }
     ctx.clearRect(0, 0, W, H);
-    if (t > next && stars.length < 2) { spawn(); next = t + 3500 + Math.random() * 6500; }
+    if (t > next && stars.length < 4) { spawn(); next = t + 900 + Math.random() * 1800; }
     for (var i = stars.length - 1; i >= 0; i--) {
       var s = stars[i];
       s.x += s.vx; s.y += s.vy; s.life++;
@@ -51,12 +51,12 @@
       var tx = s.x - s.vx / m * s.len, ty = s.y - s.vy / m * s.len;
       var g = ctx.createLinearGradient(s.x, s.y, tx, ty);
       g.addColorStop(0, 'rgba(255,255,255,' + (0.95 * a).toFixed(3) + ')');
-      g.addColorStop(0.25, 'rgba(' + s.c + ',' + (0.55 * a).toFixed(3) + ')');
+      g.addColorStop(0.25, 'rgba(' + s.c + ',' + (0.8 * a).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(' + s.c + ',0)');
-      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.strokeStyle = g; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(s.x, s.y, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); ctx.fill();
       if (s.life >= s.max || s.x < -200 || s.x > W + 200 || s.y > H + 200) stars.splice(i, 1);
     }
     start();
@@ -68,6 +68,6 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
   document.addEventListener('themechange', start);
   resize();
-  next = 1200;
+  next = 400;
   start();
 })();
