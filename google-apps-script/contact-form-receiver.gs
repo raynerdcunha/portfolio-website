@@ -49,7 +49,7 @@ function doPost(e) {
     MailApp.sendEmail({
       to: inbox,
       replyTo: email,
-      name: OWNER_NAME + ' — contact form',
+      name: OWNER_NAME + ' contact form',
       subject: '[Portfolio] ' + subject,
       body:
         'New message from your portfolio contact form\n' +
@@ -69,10 +69,10 @@ function doPost(e) {
         to: email,
         replyTo: replyTarget,
         name: OWNER_NAME,
-        subject: 'Thanks for reaching out — ' + OWNER_NAME,
+        subject: 'Thanks for reaching out, ' + OWNER_NAME,
         body:
           'Hi,\n\n' +
-          'Thanks for your message through my portfolio — it has reached my inbox and I\'ll get back to you soon.\n\n' +
+          'Thanks for your message through my portfolio. It has reached my inbox and I\'ll get back to you soon.\n\n' +
           'Best,\n' + OWNER_NAME + '\n' + SITE_URL + '\n\n' +
           '(This is an automatic confirmation. If you didn\'t send a message, you can ignore this email.)'
       });

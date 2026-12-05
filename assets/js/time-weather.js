@@ -88,7 +88,7 @@
   }
   function showNoWeather(side) {
     el(side, 'icon').textContent = '·';
-    el(side, 'temp').textContent = '—';
+    el(side, 'temp').textContent = '-';
     el(side, 'cond').textContent = 'Weather unavailable';
   }
   function getJSON(url) {

@@ -10,7 +10,7 @@
   var FALLBACK_EMAIL = 'rdcunha@ualberta.ca';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var ERRORS = {
-    slow_down: 'You just sent a message — please wait a couple of minutes before sending another.',
+    slow_down: 'You just sent a message. Please wait a couple of minutes before sending another.',
     daily_limit: 'My inbox is busy today. Please email me directly at ' + FALLBACK_EMAIL + '.',
     bad_email: 'Please enter a valid email address.',
     missing_fields: 'Please fill in all fields.',
@@ -83,7 +83,7 @@
           form.reset();
           submissionId = '';
           try { sessionStorage.setItem('rd-form-sent', String(Date.now())); } catch (e) {}
-          setStatus('Message sent! Check your inbox for a confirmation — I\'ll get back to you soon.', 'ok');
+          setStatus('Message sent! Check your inbox for a confirmation. I\'ll get back to you soon.', 'ok');
         } else {
           setStatus(ERRORS[data && data.error] || 'Something went wrong. Please email me at ' + FALLBACK_EMAIL + '.', 'error');
         }

@@ -51,7 +51,7 @@
             lines.push('<span class="p">flameo$</span> ' + escapeHtml(s.cmd));
             if (s.out) lines.push('<span class="' + (s.ok ? 'ok' : 'o') + '">' + escapeHtml(s.out) + '</span>');
             step = (step + 1) % script.length;
-            if (step === 0) lines.push('<span class="o">— session restarted —</span>');
+            if (step === 0) lines.push('<span class="o">[session restarted]</span>');
             draw('');
             setTimeout(typeCmd, 900);
           }, 350);
