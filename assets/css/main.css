@@ -751,7 +751,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .resume-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
 .resume-note { font: 500 0.78rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
 .resume-sheet { margin: 0 auto 56px; max-width: 880px; padding: 0; border-radius: 8px; background: #ffffff; border: 1px solid var(--line-strong); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 16px 32px -8px rgba(0, 0, 0, 0.45), 0 50px 100px -24px rgba(0, 0, 0, 0.6), 0 0 90px rgba(var(--accent-rgb), 0.18); overflow: hidden; transition: transform .35s, box-shadow .35s; }
-.resume-sheet img { display: block; width: 100%; height: auto; }
+.resume-sheet canvas { display: block; width: 100%; height: auto; }
 
 .resume-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 64px; align-items: start; }
 .resume-side { position: sticky; top: 120px; }

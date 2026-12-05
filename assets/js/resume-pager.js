@@ -1,47 +1,66 @@
 (function () {
   var box = document.querySelector('.resume-pages');
   if (!box) return;
-  var base = box.getAttribute('data-base') || '/assets/images/resume-page-';
-  var ext = box.getAttribute('data-ext') || '.webp';
-  var LIMIT = 40;
+  var src = box.getAttribute('data-src');
+  var lib = window.pdfjsLib;
   var sheets = [];
+  var pdf = null;
   var i = 0;
+  var token = 0;
   var prev, next, wrap, live;
 
-  function finish() {
-    if (!sheets.length) {
-      box.innerHTML = '<p class="resume-empty">The preview is not available right now. Use the download button instead.</p>';
-      return;
-    }
-    var total = sheets.length;
-    sheets.forEach(function (fig, k) {
-      fig.querySelector('img').alt = 'Rayner Dcunha\'s resume, page ' + (k + 1) + ' of ' + total;
-      fig.querySelector('figcaption').textContent = 'Page ' + (k + 1) + ' / ' + total;
-    });
-    if (total > 1) build();
+  function fail() {
+    box.innerHTML = '<p class="resume-empty">The preview is not available right now. Use the download button instead.</p>';
   }
 
-  function addSheet(n) {
-    if (n > LIMIT) { finish(); return; }
-    var fig = document.createElement('figure');
-    fig.className = 'resume-sheet';
-    if (n > 1) fig.hidden = true;
-    var img = new Image();
-    img.alt = 'Rayner Dcunha\'s resume, page ' + n;
-    img.decoding = 'async';
-    img.onload = function () {
-      img.width = img.naturalWidth;
-      img.height = img.naturalHeight;
+  function render(k) {
+    var fig = sheets[k];
+    var canvas = fig.querySelector('canvas');
+    var width = fig.clientWidth || box.clientWidth;
+    if (!width || canvas.getAttribute('data-w') === String(width)) return;
+    var mine = ++token;
+    pdf.getPage(k + 1).then(function (page) {
+      var base = page.getViewport({ scale: 1 });
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      var scale = (width / base.width) * ratio;
+      var vp = page.getViewport({ scale: scale });
+      var buffer = document.createElement('canvas');
+      buffer.width = Math.floor(vp.width);
+      buffer.height = Math.floor(vp.height);
+      return page.render({ canvasContext: buffer.getContext('2d'), viewport: vp }).promise.then(function () {
+        if (mine !== token && k !== i) return;
+        canvas.width = buffer.width;
+        canvas.height = buffer.height;
+        canvas.getContext('2d').drawImage(buffer, 0, 0);
+        canvas.setAttribute('data-w', String(width));
+      });
+    }).catch(function () {});
+  }
+
+  function start(doc) {
+    pdf = doc;
+    var total = doc.numPages;
+    for (var n = 1; n <= total; n++) {
+      var fig = document.createElement('figure');
+      fig.className = 'resume-sheet';
+      if (n > 1) fig.hidden = true;
+      var canvas = document.createElement('canvas');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', 'Rayner Dcunha\'s resume, page ' + n + ' of ' + total);
       var cap = document.createElement('figcaption');
-      cap.textContent = 'Page ' + n;
-      fig.appendChild(img);
+      cap.textContent = 'Page ' + n + ' / ' + total;
+      fig.appendChild(canvas);
       fig.appendChild(cap);
       box.appendChild(fig);
       sheets.push(fig);
-      addSheet(n + 1);
-    };
-    img.onerror = finish;
-    img.src = base + n + ext;
+    }
+    if (total > 1) build();
+    render(0);
+    var timer;
+    window.addEventListener('resize', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { render(i); }, 150);
+    });
   }
 
   function build() {
@@ -83,8 +102,11 @@
     sheets.forEach(function (s, k) { s.hidden = k !== i; });
     prev.disabled = i === 0;
     next.disabled = i === sheets.length - 1;
+    render(i);
     if (!silent) live.textContent = 'Page ' + (i + 1) + ' of ' + sheets.length;
   }
 
-  addSheet(1);
+  if (!lib || !src) { fail(); return; }
+  lib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.js';
+  lib.getDocument({ url: src, isEvalSupported: false }).promise.then(start).catch(fail);
 })();
