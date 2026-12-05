@@ -12,7 +12,8 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // respect the visitor's OS setting
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W, H, nodes = [], mouse = { x: -9999, y: -9999 };
-  var COLORS = ['34,227,255', '167,139,250', '255,95,210'];
+  var NET = { dark: ['255,122,61', '77,141,255', '94,234,212'], light: ['30,79,216', '194,65,12', '154,91,0'] };
+  var COLORS = NET[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'];
   var LINK = 140;
 
   function resize() {
@@ -30,6 +31,11 @@
       });
     }
   }
+
+  document.addEventListener('themechange', function (e) {
+    COLORS = NET[e.detail === 'light' ? 'light' : 'dark'];
+    for (var i = 0; i < nodes.length; i++) nodes[i].c = COLORS[i % 3];
+  });
 
   function frame() {
     ctx.clearRect(0, 0, W, H);
