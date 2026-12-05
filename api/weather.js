@@ -1,8 +1,3 @@
-// Vercel serverless function: GET /api/weather?me=1  or  GET /api/weather?place=Toronto
-// The visitor's browser only ever talks to this site. This function asks Open-Meteo on its behalf,
-// so Open-Meteo sees Vercel's servers, never the visitor's IP address. Answers are cached at the CDN,
-// so repeat visitors for the same place are served without contacting Open-Meteo at all.
-
 const ME = { name: 'Edmonton', country: 'CA', lat: 53.5461, lon: -113.4938 };
 const PLACE_RE = /^[\p{L}][\p{L} .'’-]{0,59}$/u;
 const ALLOWED = new Set(['me', 'place']);

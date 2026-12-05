@@ -1,7 +1,3 @@
-// Vercel serverless function: GET /api/leetcode
-// Fetches public LeetCode stats and lets Vercel's CDN cache the answer for 3 minutes,
-// so LeetCode is contacted at most a few times per hour no matter how many people visit.
-
 const USERNAME = 'raynerdcunha';
 
 const QUERY = `
@@ -41,11 +37,9 @@ module.exports = async function handler(req, res) {
     const out = { solved: pick('All'), easy: pick('Easy'), medium: pick('Medium'), hard: pick('Hard') };
     if (![out.solved, out.easy, out.medium, out.hard].every(Number.isFinite)) throw new Error('Missing counts');
 
-    // Cache 3 min at the CDN; serve a stale copy for up to 10 more min while refreshing.
     res.setHeader('Cache-Control', 'public, s-maxage=180, stale-while-revalidate=600');
     res.status(200).json(out);
   } catch (e) {
-    // Short cache on failure so we retry soon without hammering LeetCode.
     res.setHeader('Cache-Control', 'public, s-maxage=30');
     res.status(502).json({ error: 'LeetCode stats unavailable' });
   }

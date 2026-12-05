@@ -1,8 +1,3 @@
-/*
- * shooting-stars.js — dark theme only.
- * An occasional streak crosses the sky behind the page. Off in the light
- * theme, paused when the tab is hidden, and skipped for reduced motion.
- */
 (function () {
   'use strict';
 

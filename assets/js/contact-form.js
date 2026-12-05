@@ -1,7 +1,3 @@
-/*
- * contact-form.js — validates the contact form and posts it to this site's own /api/contact,
- * which forwards it to the Apps Script receiver (see api/contact.js). Visitors never sign in.
- */
 (function () {
   'use strict';
 
@@ -22,7 +18,6 @@
     too_many: 'Too many messages from your connection. Please try again later or email me at ' + FALLBACK_EMAIL + '.'
   };
 
-  // Small client-side cooldown (the real limits are enforced by the script on the server).
   var COOLDOWN_MS = 120000;
   var TIMEOUT_MS = 20000;
   var submissionId = '';
@@ -67,7 +62,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate()) return;
-    if (form.elements._gotcha && form.elements._gotcha.value) return; // bot
+    if (form.elements._gotcha && form.elements._gotcha.value) return;
     if (coolingDown()) { setStatus(ERRORS.slow_down, 'error'); return; }
 
     submitBtn.disabled = true;
@@ -80,7 +75,7 @@
     payload.set('id', submissionId);
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : 0;
-    
+
     fetch(form.action, { method: 'POST', body: payload, signal: controller ? controller.signal : undefined })
       .then(function (res) { return res.json(); })
       .then(function (data) {

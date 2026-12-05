@@ -1,24 +1,17 @@
-/*
- * site-shell.js — shared by every page.
- * First-visit loader, smooth page-to-page transitions, cursor glow on glass cards,
- * scroll reveal, number count-up and the typed role line on the home page.
- */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // respect the visitor's OS setting
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Loader: once per session ---------- */
   if (root.classList.contains('is-loading')) {
     try { sessionStorage.setItem('rd-loader-seen', '1'); } catch (e) {}
     setTimeout(function () { root.classList.remove('is-loading'); }, 1950);
   }
 
-  /* ---------- Page transitions between internal pages ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a');
-    if (!a || reduceMotion || window.gsap) return; // motion.js handles the wipe when GSAP is loaded
+    if (!a || reduceMotion || window.gsap) return;
     if (a.target === '_blank' || a.hasAttribute('download') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.pathname === location.pathname || /\.pdf$/i.test(url.pathname)) return;
@@ -26,10 +19,8 @@
     document.body.classList.add('is-leaving');
     setTimeout(function () { location.href = a.href; }, 170);
   });
-  // Coming back with the browser's Back button: make sure the page isn't left faded out.
   window.addEventListener('pageshow', function () { document.body.classList.remove('is-leaving'); });
 
-  /* ---------- Cursor-follow glow on glass cards ---------- */
   document.addEventListener('pointermove', function (e) {
     var card = e.target.closest && e.target.closest('.glass--glow');
     if (!card) return;
@@ -38,12 +29,10 @@
     card.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
 
-  /* ---------- Has this page already animated in this tab? (motion.js sets the flag) ---------- */
   var seenPage = false;
   try { seenPage = sessionStorage.getItem('rd-seen:' + (location.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/')) === '1'; } catch (e) {}
   if (seenPage) root.classList.add('is-seen');
 
-  /* ---------- Count-up numbers ---------- */
   function countUp(el) {
     var target = parseFloat(el.getAttribute('data-count'));
     var suffix = el.getAttribute('data-suffix') || '';
@@ -59,8 +48,6 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- Scroll reveal (+ triggers count-ups and data-run visuals) ---------- */
-  // With GSAP loaded, motion.js animates .reveal elements; here we only handle counters and run-once visuals.
   var revealEls = document.querySelectorAll(window.gsap ? '[data-count], [data-run]' : '.reveal, [data-count], [data-run]');
   function show(el) {
     el.classList.add('is-visible');
@@ -78,7 +65,6 @@
     revealEls.forEach(show);
   }
 
-  /* ---------- Typed role line (home) ---------- */
   var typed = document.querySelector('[data-typed]');
   if (typed) {
     var words = typed.getAttribute('data-typed').split('|');
@@ -98,7 +84,6 @@
     }
   }
 
-  /* ---------- Footer year ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

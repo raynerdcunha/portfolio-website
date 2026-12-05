@@ -1,13 +1,10 @@
-/* Live LeetCode stat for the home page.
-   Asks /api/leetcode for fresh numbers and updates the total, the easy/medium/hard pills and the ring.
-   If anything fails, the numbers already written in index.html stay. */
 (function () {
   var el = function (id) { return document.getElementById(id); };
   var total = el('lc-solved');
   if (!total || !window.fetch) return;
 
   var LEVELS = ['easy', 'medium', 'hard'];
-  var R = 42, C = 2 * Math.PI * R, GAP = 4, MIN = C * 0.035;   // ring geometry (matches the SVG in index.html)
+  var R = 42, C = 2 * Math.PI * R, GAP = 4, MIN = C * 0.035;
 
   function drawRing(d) {
     var vals = LEVELS.map(function (k) { return d[k]; });
@@ -32,12 +29,12 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       if (!d || !isFinite(d.solved) || !isFinite(d.easy) || !isFinite(d.medium) || !isFinite(d.hard)) return;
-      total.setAttribute('data-count', d.solved);   // used if the count-up hasn't run yet
+      total.setAttribute('data-count', d.solved);
       total.textContent = d.solved;
       LEVELS.forEach(function (k) { if (el('lc-' + k)) el('lc-' + k).textContent = d[k]; });
       drawRing(d);
       var link = total.closest('a');
       if (link) link.setAttribute('aria-label', 'LeetCode profile: ' + d.solved + ' problems solved. Opens in a new tab.');
     })
-    .catch(function () { /* keep the numbers already on the page */ });
+    .catch(function () { });
 })();

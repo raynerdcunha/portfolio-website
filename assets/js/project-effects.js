@@ -1,13 +1,8 @@
-/*
- * project-effects.js — projects page only.
- * Category filters, the live FlameoShell terminal, and the Omakase choice cycler.
- */
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // respect the visitor's OS setting
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Filters ---------- */
   var filters = document.querySelectorAll('.filter');
   var cards = document.querySelectorAll('.proj');
   filters.forEach(function (btn) {
@@ -21,7 +16,6 @@
     });
   });
 
-  /* ---------- FlameoShell terminal (types real shell features in a loop) ---------- */
   var term = document.getElementById('flameo-term');
   if (term) {
     var script = [
@@ -37,7 +31,7 @@
     function draw(current) {
       var html = lines.slice(-7).join('\n');
       term.innerHTML = (html ? html + '\n' : '') + '<span class="p">flameo$</span> ' + escapeHtml(current) + '<span class="term__cursor"></span>';
-      term.scrollTop = term.scrollHeight; // keep the newest line (the one being typed) in view
+      term.scrollTop = term.scrollHeight;
     }
 
     if (reduceMotion) {
@@ -69,7 +63,6 @@
     }
   }
 
-  /* ---------- Omakase choice cycler ---------- */
   var choice = document.querySelectorAll('.choice span');
   if (choice.length && !reduceMotion) {
     var k = 0;

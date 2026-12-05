@@ -1,19 +1,11 @@
-/*
- * motion.js — the animation layer (needs GSAP + ScrollTrigger from /assets/vendor).
- * Taskbar indicator + scroll progress, page wipe transitions, intro text reveal,
- * staggered scroll reveals, magnetic buttons, 3D card tilt,
- * timeline draw and skills-graph pop-in. Everything degrades to static content
- * if GSAP fails to load or the visitor prefers reduced motion.
- */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // respect the visitor's OS setting
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, ctx) { return (ctx || document).querySelector(s); };
   var $$ = function (s, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(s)); };
 
-  /* ---------- Taskbar sliding indicator (works even without GSAP) ---------- */
   var nav = $('.taskbar__nav');
   if (nav) {
     var ind = $('.taskbar__indicator', nav);
@@ -38,7 +30,6 @@
   if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
   root.classList.add('has-gsap');
 
-  /* ---------- Scrolled taskbar + progress bar ---------- */
   var bar = $('.progress span');
   var onScroll = function () {
     var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -55,13 +46,11 @@
     return;
   }
 
-  /* ---------- Play entrance animations once per page per tab session ---------- */
   var seenKey = 'rd-seen:' + (location.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/');
   var seenPage = false;
   try { seenPage = sessionStorage.getItem(seenKey) === '1'; sessionStorage.setItem(seenKey, '1'); } catch (e) {}
   if (seenPage) root.classList.add('is-seen');
 
-  /* ---------- Page wipe: reveal on arrival, cover on leave ---------- */
   var wipe = $('.wipe');
   var arrivedByWipe = root.classList.contains('is-wiping');
   if (wipe && arrivedByWipe) {
@@ -89,7 +78,6 @@
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted && wipe) gsap.set(wipe, { autoAlpha: 0 }); });
 
-  /* ---------- Decode effect: random glyphs that lock into the real text ---------- */
   var GLYPHS_UP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/';
   var GLYPHS_LOW = 'abcdefghijklmnopqrstuvwxyz0123456789#$%&*<>/';
   function decode(el, opts) {
@@ -97,8 +85,8 @@
     var final = el.getAttribute('data-final') || el.textContent;
     el.setAttribute('data-final', final);
     el.setAttribute('aria-label', final);
-    var perChar = opts.perChar || 3;        // frames each letter spends scrambling before it locks
-    var lead = opts.lead || 6;              // frames of pure noise before the first letter locks
+    var perChar = opts.perChar || 3;
+    var lead = opts.lead || 6;
     var frame = 0;
     var randFor = function (c) {
       if (c === ' ' || c === '·' || c === "'") return c;
@@ -116,7 +104,6 @@
     };
     tick();
   }
-  // Hide the text until its decode starts so the real words never flash first.
   var decodeTargets = seenPage ? [] : $$('.hud, .split');
   decodeTargets.forEach(function (el) {
     el.setAttribute('data-final', el.textContent);
@@ -132,7 +119,6 @@
   var startDelay = arrivedByWipe ? 0.4 : (root.classList.contains('is-loading') ? 1.9 : 0.1);
   var intro = gsap.timeline({ delay: startDelay, defaults: { ease: 'power3.out' } });
   if (seenPage) {
-    // Already animated earlier in this tab: show everything as-is.
   } else if ($('.home')) {
     intro.from('.taskbar__inner', { y: -24, opacity: 0, duration: 0.7 });
     intro
@@ -151,9 +137,7 @@
     if ($('.filters .filter')) intro.from('.filters .filter', { y: 14, opacity: 0, stagger: 0.05, duration: 0.4 }, '-=0.3');
   }
 
-  /* ---------- Scroll reveals (batched, staggered) ---------- */
   if (!$('.reveal')) {
-    /* nothing to reveal on this page */
   } else if (seenPage) {
     gsap.set('.reveal', { opacity: 1, y: 0 });
   } else if (window.ScrollTrigger) {
@@ -170,16 +154,13 @@
     gsap.to('.reveal', { opacity: 1, y: 0, stagger: 0.06, duration: 0.6 });
   }
 
-  /* ---------- Experience timeline draws itself ---------- */
   var timeline = $('.timeline');
   if (timeline && !seenPage) gsap.fromTo(timeline, { '--draw': 0 }, { '--draw': 1, duration: 1.6, ease: 'power2.inOut', delay: startDelay + 0.4 });
 
-  /* ---------- Home: profile card floats slightly on scroll ---------- */
   if ($('.profile') && window.ScrollTrigger) {
     gsap.to('.profile', { y: -30, ease: 'none', scrollTrigger: { trigger: '.home', start: 'top top', end: 'bottom top', scrub: 0.6 } });
   }
 
-  /* ---------- Magnetic buttons ---------- */
   $$('.magnetic').forEach(function (el) {
     var xTo = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3' });
     var yTo = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3' });
@@ -191,7 +172,6 @@
     el.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
   });
 
-  /* ---------- 3D tilt on project cards ---------- */
   $$('.tilt').forEach(function (card) {
     var rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
     var ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
@@ -205,7 +185,6 @@
     card.addEventListener('mouseleave', function () { rx(0); ry(0); });
   });
 
-  /* ---------- Skills graph: nodes pop in after each render ---------- */
   var graphAnimated = seenPage;
   document.addEventListener('rd:graph-rendered', function () {
     if (graphAnimated) return;

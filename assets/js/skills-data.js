@@ -1,12 +1,3 @@
-/*
- * skills-data.js
- * Single source of truth for the Skills section (graph AND list view).
- *
- * Rules (keep it honest — interviewers WILL ask):
- *  - Only list a skill if at least one project, job or course in `uses` backs it.
- *  - Node size = number of entries in `uses`. Add a use, the node grows.
- *  - Keep the total under ~30 skills so the graph stays readable.
- */
 window.RD_SKILLS = {
   clusters: [
     { id: 'lang',    label: 'Languages' },
@@ -17,7 +8,6 @@ window.RD_SKILLS = {
   ],
 
   skills: [
-    // Languages
     { id: 'python',  label: 'Python',     cluster: 'lang', uses: ['AI/ML research internship', 'DRA research', 'IEEE 33-bus dashboard', '124 LeetCode problems'] },
     { id: 'js',      label: 'JS', cluster: 'lang', uses: ['IEEE 33-bus dashboard', 'FlameoShell web demo', 'LRT Reporter (2nd place)', 'Active-Ape extension', 'Portfolio site'] },
     { id: 'c',       label: 'C / C++',    cluster: 'lang', uses: ['FlameoShell', 'IMU 3D Wheel (STM32)'] },
@@ -25,7 +15,6 @@ window.RD_SKILLS = {
     { id: 'kotlin',  label: 'Kotlin',     cluster: 'lang', uses: ['Omakase or Not?'] },
     { id: 'bash',    label: 'Bash',       cluster: 'lang', uses: ['FlameoShell', 'Linux development'] },
 
-    // Web & Mobile
     { id: 'htmlcss', label: 'HTML / CSS',      cluster: 'web', uses: ['This website', 'IEEE 33-bus dashboard', 'LRT Reporter', 'IMU 3D Wheel', 'Portfolio site'] },
     { id: 'fastapi', label: 'FastAPI',         cluster: 'web', uses: ['AI/ML research internship', 'IEEE 33-bus dashboard'] },
     { id: 'rest',    label: 'REST APIs',       cluster: 'web', uses: ['AI/ML research internship', 'IEEE 33-bus dashboard', 'Portfolio site weather (Open-Meteo)'] },
@@ -36,18 +25,15 @@ window.RD_SKILLS = {
     { id: 'node',    label: 'Node.js',         cluster: 'web', uses: ['IEEE 33-bus dashboard'] },
     { id: 'compose', label: 'Jetpack Compose', cluster: 'web', uses: ['Omakase or Not?'] },
 
-    // Data & Databases
     { id: 'sqlite',  label: 'SQLite',         cluster: 'data', uses: ['IEEE 33-bus dashboard'] },
     { id: 'neo4j',   label: 'Neo4j / Cypher', cluster: 'data', uses: ['DRA research knowledge graph'] },
     { id: 'pandas',  label: 'pandas / NumPy', cluster: 'data', uses: ['AI/ML research internship', 'DRA research'] },
 
-    // AI / ML
     { id: 'gnn',     label: 'Graph Neural Networks', short: 'GNNs', cluster: 'ai', uses: ['AI/ML research internship', 'IEEE 33-bus dashboard'] },
     { id: 'rl',      label: 'Reinforcement Learning', short: 'Reinforcement L.', cluster: 'ai', uses: ['AI/ML research internship'] },
     { id: 'agents',  label: 'LLM Agents / MCP', short: 'LLM Agents', cluster: 'ai', uses: ['AI/ML research internship', 'IEEE 33-bus dashboard', 'Vanderbilt Agentic AI certificate'] },
     { id: 'rag',     label: 'RAG',                cluster: 'ai', uses: ['DeepLearning.AI RAG certificate'] },
 
-    // Systems & Tools
     { id: 'linux',   label: 'Linux / Unix', cluster: 'systems', uses: ['FlameoShell'] },
     { id: 'git',     label: 'Git / GitHub', cluster: 'systems', uses: ['Every project', 'Active-Ape (branching, PR reviews)', 'CodeSignal certificate', 'Portfolio site'] },
     { id: 'vercel',  label: 'Vercel', cluster: 'systems', uses: ['Portfolio site deployment', 'FlameoShell web demo'] },
@@ -55,7 +41,6 @@ window.RD_SKILLS = {
     { id: 'stm32',   label: 'FreeRTOS / UART / I2C', short: 'FreeRTOS', cluster: 'systems', uses: ['IMU 3D Wheel', 'EcoCar electrical team'] }
   ],
 
-  // Cross-cluster links: skills that are used together.
   links: [
     ['python', 'pandas'], ['python', 'fastapi'], ['python', 'neo4j'],
     ['js', 'htmlcss'], ['js', 'gsap'], ['js', 'svgcanvas'], ['js', 'appsscript'], ['git', 'vercel'], ['vercel', 'cloudflare'], ['htmlcss', 'seo'], ['js', 'node'],

@@ -1,15 +1,10 @@
-/*
- * space-network.js — home page background.
- * A slow-drifting constellation of nodes that link up when close and lean
- * toward the cursor. Pauses when the tab is hidden; static for reduced motion.
- */
 (function () {
   'use strict';
 
   var canvas = document.getElementById('space-network');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; // respect the visitor's OS setting
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W, H, nodes = [], mouse = { x: -9999, y: -9999 };
   var NET = { dark: ['255,122,61', '77,141,255', '94,234,212'], light: ['30,79,216', '194,65,12', '154,91,0'] };

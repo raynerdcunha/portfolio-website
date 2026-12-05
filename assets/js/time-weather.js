@@ -1,11 +1,3 @@
-/*
- * time-weather.js — home page "My side / Your side" panel.
- * Shows Rayner's local time + weather (Edmonton) next to the visitor's.
- * The visitor's city is guessed from their browser time zone (e.g. America/Toronto -> Toronto),
- * so no location permission prompt is ever shown. Weather comes from this site's own /api/weather,
- * which asks Open-Meteo server-side, so the visitor's IP address is never sent to a third party.
- * If anything fails, the clocks still work and weather shows a dash.
- */
 (function () {
   'use strict';
 
@@ -17,7 +9,6 @@
 
   var el = function (side, part) { return panel.querySelector('[data-side="' + side + '"] [data-part="' + part + '"]'); };
 
-  /* ---------- Clocks ---------- */
   function timeFormatter(tz) {
     return new Intl.DateTimeFormat('en-CA', { timeZone: tz, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
   }
@@ -59,7 +50,6 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) stopClock(); else startClock(); });
   startClock();
 
-  /* ---------- Time difference ---------- */
   var diff = offsetMinutes(visitorTz) - offsetMinutes(ME.tz);
   var gap = panel.querySelector('[data-part="gap"]');
   if (diff === 0) gap.textContent = 'Same time zone as me';
@@ -70,12 +60,10 @@
     gap.textContent = 'You\'re ' + bits.join(' ') + (diff > 0 ? ' ahead' : ' behind');
   }
 
-  /* ---------- Visitor city from time zone ---------- */
   var tzCity = visitorTz.indexOf('/') > -1 ? visitorTz.split('/').pop().replace(/_/g, ' ') : null;
   if (/^(UTC|GMT|Etc)/.test(visitorTz)) tzCity = null;
   el('you', 'city').textContent = tzCity ? 'Near ' + tzCity : 'Your area';
 
-  /* ---------- Weather ---------- */
   var CODES = {
     0: ['☀️', 'Clear'], 1: ['🌤️', 'Mostly clear'], 2: ['⛅', 'Partly cloudy'], 3: ['☁️', 'Overcast'],
     45: ['🌫️', 'Fog'], 48: ['🌫️', 'Fog'],

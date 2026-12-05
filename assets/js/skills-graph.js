@@ -1,12 +1,3 @@
-/*
- * skills-graph.js
- * Live, Obsidian-style knowledge graph for the Skills page (no libraries).
- * - Nodes sit on a small physics simulation and float gently.
- * - Drag any skill (or category hub): connected nodes follow like springs, then it settles.
- * - Hover / tap a node to light up its connections and see where the skill was used.
- * - Click a category in the side panel to hide/show it (graph only).
- * Also builds the List view and the legend from window.RD_SKILLS.
- */
 (function () {
   'use strict';
 
@@ -31,7 +22,6 @@
     return node;
   }
 
-  // Deterministic random so the starting layout is identical on every visit.
   function seeded(seed) {
     return function () {
       seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -41,7 +31,6 @@
     };
   }
 
-  /* ---------- Graph model ---------- */
   var nodes = [], byId = {}, edges = [], neighbours = {}, hidden = {};
 
   function build() {
@@ -71,11 +60,9 @@
       (neighbours[e.a.id] = neighbours[e.a.id] || []).push(e.b.id);
       (neighbours[e.b.id] = neighbours[e.b.id] || []).push(e.a.id);
     });
-    // Settle before first paint so it opens in a tidy shape.
     for (var i = 0; i < 300; i++) step(1 - i / 300);
   }
 
-  /* ---------- Physics ---------- */
   var alpha = 1;
   function visible(n) { return !hidden[n.cluster]; }
 
@@ -110,7 +97,6 @@
     });
   }
 
-  /* ---------- Rendering ---------- */
   var gEdges, gNodes, lineEls = [], nodeEls = {};
   var pinned = null;
 
@@ -169,7 +155,6 @@
   }
 
   function draw(t) {
-    // gentle float on top of the physics position
     var pos = {};
     nodes.forEach(function (n) {
       var still = reduceMotion || n.hub || n === dragNode;
@@ -191,7 +176,6 @@
     reheat(0.5);
   }
 
-  /* ---------- Animation loop (only while the graph is on screen) ---------- */
   var running = false, onScreen = true;
   function loop(t) {
     if (alpha > 0.002 || dragNode) { step(Math.max(alpha, dragNode ? 0.3 : 0)); alpha *= 0.985; }
@@ -222,7 +206,6 @@
     else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
   }
 
-  /* ---------- Dragging nodes ---------- */
   var dragNode = null, moved = false, downAt = null;
   function toSvg(e) {
     var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -262,7 +245,6 @@
     build(); render(); reheat(0.2);
   });
 
-  /* ---------- Focus / info panel ---------- */
   function focusNode(id) {
     if (!id) return;
     var lit = {}; lit[id] = true;
@@ -287,7 +269,6 @@
     if (info) info.innerHTML = '<p class="skill-info__hint">&gt; hover a node to inspect · drag to move it</p>';
   }
 
-  /* ---------- List view ---------- */
   var list = document.getElementById('skills-list');
   if (list) {
     data.clusters.forEach(function (c) {
@@ -310,7 +291,6 @@
     });
   }
 
-  /* ---------- Legend: click a category to hide/show it in the graph ---------- */
   var legend = document.getElementById('skills-legend');
   if (legend) {
     data.clusters.forEach(function (c) {
@@ -326,7 +306,6 @@
         btn.setAttribute('aria-pressed', String(!hidden[c.id]));
         btn.setAttribute('aria-label', (hidden[c.id] ? 'Show ' : 'Hide ') + c.label);
         applyHidden();
-        // the same toggle filters the List view
         var group = list && list.querySelector('.list-group[data-cluster="' + c.id + '"]');
         if (group) group.classList.toggle('is-hidden', !!hidden[c.id]);
       });
@@ -338,7 +317,6 @@
     legend.appendChild(note);
   }
 
-  /* ---------- Graph / List switch ---------- */
   var buttons = document.querySelectorAll('.view-switch__btn');
   function setView(view) {
     wrap.setAttribute('data-view', view);
