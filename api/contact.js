@@ -2,6 +2,8 @@ const LIMITS = { name: 100, email: 200, subject: 150, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
+const ID_RE = /^[A-Za-z0-9-]{8,64}$/;
+const SINGLE_LINE = new Set(['name', 'subject', 'email']);
 const seen = new Map();
 
 function tooMany(ip) {
@@ -52,9 +54,14 @@ module.exports = async function handler(req, res) {
   for (const key of Object.keys(LIMITS)) {
     const value = body[key];
     if (typeof value !== 'string') return res.status(400).json({ ok: false, error: 'missing_fields' });
-    clean[key] = value.trim().slice(0, LIMITS[key]);
-    if (!clean[key]) return res.status(400).json({ ok: false, error: 'missing_fields' });
+    let normalized = value.trim();
+    if (SINGLE_LINE.has(key)) normalized = normalized.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+    else normalized = normalized.replace(/\r\n?/g, '\n').replace(/\u0000/g, '');
+    if (!normalized) return res.status(400).json({ ok: false, error: 'missing_fields' });
+    if (normalized.length > LIMITS[key]) return res.status(400).json({ ok: false, error: 'field_too_long' });
+    clean[key] = normalized;
   }
+  if (typeof body.id === 'string' && ID_RE.test(body.id)) clean.id = body.id;
   if (!EMAIL_RE.test(clean.email)) return res.status(400).json({ ok: false, error: 'bad_email' });
 
   if (tooMany(clientIp(req))) return res.status(429).json({ ok: false, error: 'too_many' });
@@ -71,7 +78,7 @@ module.exports = async function handler(req, res) {
     const ok = Boolean(data && data.ok === true);
     const error = data && data.error ? String(data.error) : undefined;
     const limited = error === 'slow_down' || error === 'daily_limit';
-    return res.status(ok ? 200 : limited ? 429 : 502).json({ ok, error });
+    return res.status(ok ? 200 : limited ? 429 : 502).json({ ok, error, duplicate: Boolean(data && data.duplicate) });
   } catch (e) {
     return res.status(502).json({ ok: false, error: 'unavailable' });
   }
