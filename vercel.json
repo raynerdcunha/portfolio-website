@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/((?!assets/resume/).*)",
+      "source": "/((?!assets/resume/|sitemap\\.xml$).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
