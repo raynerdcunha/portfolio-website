@@ -43,4 +43,4 @@ Import the repo into Vercel with the framework preset set to Other and no build 
 
 ## License
 
-The code (HTML, CSS, JavaScript and the Apps Script) is under the [MIT License](LICENSE). The name, biography, experience, project descriptions, résumé, photos and RD branding are © 2026 Rayner Dcunha, all rights reserved. GSAP in `assets/vendor/` is © GreenSock and used under the GSAP Standard License.
+The code (HTML, CSS, JavaScript and the Apps Script) is under the [MIT License](LICENSE). The name, biography, experience, project descriptions, resume, photos and RD branding are © 2026 Rayner Dcunha, all rights reserved. GSAP in `assets/vendor/` is © GreenSock and used under the GSAP Standard License.

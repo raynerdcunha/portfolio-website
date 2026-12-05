@@ -19,7 +19,7 @@
     }
     var total = sheets.length;
     sheets.forEach(function (fig, k) {
-      fig.querySelector('img').alt = 'Rayner Dcunha\'s résumé, page ' + (k + 1) + ' of ' + total;
+      fig.querySelector('img').alt = 'Rayner Dcunha\'s resume, page ' + (k + 1) + ' of ' + total;
       fig.querySelector('figcaption').textContent = 'Page ' + (k + 1) + ' / ' + total;
     });
     if (total > 1) build();
@@ -30,7 +30,7 @@
     fig.className = 'resume-sheet';
     if (n > 1) fig.hidden = true;
     var img = new Image();
-    img.alt = 'Rayner Dcunha\'s résumé, page ' + n;
+    img.alt = 'Rayner Dcunha\'s resume, page ' + n;
     img.decoding = 'async';
     img.onload = function () {
       img.width = img.naturalWidth;
@@ -67,7 +67,7 @@
     wrap = document.createElement('div');
     wrap.className = 'pager-wrap';
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', 'Résumé pages');
+    wrap.setAttribute('aria-label', 'Resume pages');
     box.parentNode.insertBefore(wrap, box);
     wrap.appendChild(prev);
     wrap.appendChild(box);
