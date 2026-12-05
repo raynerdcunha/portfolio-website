@@ -29,7 +29,7 @@ window.RD_SKILLS = {
     { id: 'htmlcss', label: 'HTML / CSS',      cluster: 'web', uses: ['This website', 'IEEE 33-bus dashboard', 'LRT Reporter', 'IMU 3D Wheel', 'Portfolio site'] },
     { id: 'fastapi', label: 'FastAPI',         cluster: 'web', uses: ['AI/ML research internship', 'IEEE 33-bus dashboard'] },
     { id: 'rest',    label: 'REST APIs',       cluster: 'web', uses: ['AI/ML research internship', 'IEEE 33-bus dashboard', 'Portfolio site weather (Open-Meteo)'] },
-    { id: 'gsap',    label: 'GSAP',            cluster: 'web', uses: ['Portfolio site (Rayner\'s Domain)'] },
+    { id: 'gsap',    label: 'GSAP',            cluster: 'web', uses: ['Portfolio site'] },
     { id: 'svgcanvas', label: 'SVG / Canvas',  cluster: 'web', uses: ['Portfolio site knowledge graph', 'Portfolio site animations'] },
     { id: 'seo',      label: 'SEO / Search Console', short: 'SEO', cluster: 'web', uses: ['Portfolio site (sitemap, robots.txt, llms.txt, Google Search Console)'] },
     { id: 'appsscript', label: 'Google Apps Script', short: 'Apps Script', cluster: 'web', uses: ['Portfolio site contact form'] },

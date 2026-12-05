@@ -66,7 +66,7 @@ Then open **http://localhost:8000**.
 ├── projects/index.html             # Project cards (filterable)
 ├── skills/index.html               # Knowledge graph + list view, certifications
 ├── contact/index.html              # Contact form + links
-├── 404.html                        # "Lost in the Domain?"
+├── 404.html                        # "Lost in the code?"
 ├── robots.txt, sitemap.xml         # Search engine hints
 ├── humans.txt                      # Who made the site
 ├── llms.txt                        # Plain-text site summary for AI tools
