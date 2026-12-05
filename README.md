@@ -7,16 +7,6 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-a78bfa?style=for-the-badge&labelColor=05060d" alt="MIT License"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-05060d?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-05060d?style=flat-square&logo=css&logoColor=1572B6" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-05060d?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
-  <img src="https://img.shields.io/badge/GSAP-05060d?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP">
-  <img src="https://img.shields.io/badge/SVG%20%2F%20Canvas-05060d?style=flat-square&logo=svg&logoColor=FFB13B" alt="SVG / Canvas">
-  <img src="https://img.shields.io/badge/Google%20Apps%20Script-05060d?style=flat-square&logo=googleappsscript&logoColor=4285F4" alt="Google Apps Script">
-  <img src="https://img.shields.io/badge/Vercel-05060d?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
-</p>
-
 # Rayner's Domain: Portfolio Website
 
 The source code for [www.raynerdcunha.com](https://www.raynerdcunha.com), the personal portfolio of **Rayner Dcunha** (Computer Engineering Co-Op, University of Alberta).
