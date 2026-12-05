@@ -19,12 +19,14 @@
   var el = function (side, part) { return panel.querySelector('[data-side="' + side + '"] [data-part="' + part + '"]'); };
 
   /* ---------- Clocks ---------- */
-  function fmtTime(tz) {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: tz, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }).format(new Date());
+  function timeFormatter(tz) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: tz, hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
   }
-  function fmtDay(tz) {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' }).format(new Date());
+  function dayFormatter(tz) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' });
   }
+  var meTime = timeFormatter(ME.tz), meDay = dayFormatter(ME.tz);
+  var youTime = timeFormatter(visitorTz), youDay = dayFormatter(visitorTz);
   function offsetMinutes(tz) {
     try {
       var part = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' }).formatToParts(new Date())
@@ -38,14 +40,25 @@
     var utc = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
     return Math.round((local - utc) / 60000);
   }
+  var timer = 0;
   function tick() {
-    el('me', 'time').textContent = fmtTime(ME.tz);
-    el('me', 'day').textContent = fmtDay(ME.tz);
-    el('you', 'time').textContent = fmtTime(visitorTz);
-    el('you', 'day').textContent = fmtDay(visitorTz);
+    var now = new Date();
+    el('me', 'time').textContent = meTime.format(now);
+    el('me', 'day').textContent = meDay.format(now);
+    el('you', 'time').textContent = youTime.format(now);
+    el('you', 'day').textContent = youDay.format(now);
   }
-  tick();
-  setInterval(tick, 1000);
+  function startClock() {
+    if (timer) return;
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+  function stopClock() {
+    clearInterval(timer);
+    timer = 0;
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopClock(); else startClock(); });
+  startClock();
 
   /* ---------- Time difference ---------- */
   var diff = offsetMinutes(visitorTz) - offsetMinutes(ME.tz);
@@ -61,7 +74,7 @@
   /* ---------- Visitor city from time zone ---------- */
   var tzCity = visitorTz.indexOf('/') > -1 ? visitorTz.split('/').pop().replace(/_/g, ' ') : null;
   if (/^(UTC|GMT|Etc)/.test(visitorTz)) tzCity = null;
-  el('you', 'city').textContent = tzCity || 'Your area';
+  el('you', 'city').textContent = tzCity ? 'Near ' + tzCity : 'Your area';
 
   /* ---------- Weather ---------- */
   var CODES = {
@@ -104,7 +117,7 @@
   } else if (tzCity) {
     getJSON('/api/weather?place=' + encodeURIComponent(tzCity))
       .then(function (d) {
-        el('you', 'city').textContent = d.name + (d.country ? ', ' + d.country : '');
+        el('you', 'city').textContent = 'Near ' + d.name + (d.country ? ', ' + d.country : '');
         showWeather('you', { current: toDisplay(d) }, US_TZ.test(visitorTz));
       })
       .catch(function () { showNoWeather('you'); });
