@@ -3,16 +3,12 @@
   if (!box) return;
   var base = box.getAttribute('data-base') || '/assets/images/resume-page-';
   var ext = box.getAttribute('data-ext') || '.webp';
-  var max = parseInt(box.getAttribute('data-max') || '2', 10);
+  var LIMIT = 40;
   var sheets = [];
-  var pending = max;
   var i = 0;
   var prev, next, wrap, live;
 
-  function settle() {
-    pending -= 1;
-    if (pending > 0) return;
-    sheets = sheets.filter(function (fig) { return fig.parentNode === box; });
+  function finish() {
     if (!sheets.length) {
       box.innerHTML = '<p class="resume-empty">The preview is not available right now. Use the download button instead.</p>';
       return;
@@ -26,6 +22,7 @@
   }
 
   function addSheet(n) {
+    if (n > LIMIT) { finish(); return; }
     var fig = document.createElement('figure');
     fig.className = 'resume-sheet';
     if (n > 1) fig.hidden = true;
@@ -35,18 +32,15 @@
     img.onload = function () {
       img.width = img.naturalWidth;
       img.height = img.naturalHeight;
-      settle();
+      var cap = document.createElement('figcaption');
+      cap.textContent = 'Page ' + n;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      box.appendChild(fig);
+      sheets.push(fig);
+      addSheet(n + 1);
     };
-    img.onerror = function () {
-      if (fig.parentNode) fig.parentNode.removeChild(fig);
-      settle();
-    };
-    var cap = document.createElement('figcaption');
-    cap.textContent = 'Page ' + n;
-    fig.appendChild(img);
-    fig.appendChild(cap);
-    box.appendChild(fig);
-    sheets.push(fig);
+    img.onerror = finish;
     img.src = base + n + ext;
   }
 
@@ -92,5 +86,5 @@
     if (!silent) live.textContent = 'Page ' + (i + 1) + ' of ' + sheets.length;
   }
 
-  for (var n = 1; n <= max; n++) addSheet(n);
+  addSheet(1);
 })();
