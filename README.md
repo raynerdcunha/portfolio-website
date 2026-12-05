@@ -116,7 +116,7 @@ The text, résumé and branding in this repo belong to Rayner Dcunha (see [Licen
 | Links + availability | `contact/index.html` and the taskbar in every page |
 | Résumé | `assets/resume/`, then update the links that point to it |
 | Colours | CSS variables at the top of `assets/css/main.css` |
-| Logo / favicon | `assets/images/rd-logo.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `favicon.ico` in the root |
+| Logo / favicon | `assets/images/favicon-dark.svg`, `favicon-light.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, and `favicon.ico` in the root |
 | LeetCode username (live stat) | `USERNAME` at the top of `api/leetcode.js`; the fallback numbers are in `index.html` |
 | Contact form destination | the `CONTACT_SCRIPT_URL` environment variable in Vercel (see below); the form itself posts to `/api/contact` |
 | Your city for time/weather | `ME` (time zone and name) at the top of `assets/js/time-weather.js`, and `ME` (coordinates) at the top of `api/weather.js` |
