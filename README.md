@@ -21,7 +21,7 @@
 
 The source code for [www.raynerdcunha.com](https://www.raynerdcunha.com), the personal portfolio of **Rayner Dcunha** (Computer Engineering Co-Op, University of Alberta).
 
-It's an animated, multi-page static site with a light and a dark theme (switch top right) with **no framework and no build step**: plain HTML, CSS and JavaScript, plus one small serverless function. You can download it, run it locally and use it as a starting point for your own portfolio.
+It's an animated, multi-page static site with a light and a dark theme (switch top right) with **no framework and no build step**: plain HTML, CSS and JavaScript, plus three small Vercel serverless functions for contact delivery, LeetCode statistics and weather lookup. You can download it, run it locally and use it as a starting point for your own portfolio.
 
 ---
 
@@ -176,7 +176,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for why th
 
 - `api/weather.js` and `api/leetcode.js` time out slow upstream calls and reject unknown query parameters with a 400, so adding `?x=1` can't be used to bypass the cache.
 - Designed for laptop and desktop screens; phones get a stacked layout, and the top bar scrolls sideways with the résumé link shrunk to an icon.
-- Visitors who turn on the OS "reduce motion" setting get no animations: content shows immediately and the terminal and background are static (checked in `motion.js`, `site-shell.js`, `project-effects.js` and `space-network.js`).
+- Visitors who turn on the OS "reduce motion" setting get no animations: content shows immediately and the terminal and background are static (checked in `motion.js`, `site-shell.js`, `project-effects.js`, `space-network.js`, `circuit-bg.js`, `shooting-stars.js`, `rain.js`, `boot.js` and `skills-graph.js`; in the skills graph, nodes stay still and can still be selected and dragged).
 
 ---
 
