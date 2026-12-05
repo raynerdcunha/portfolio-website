@@ -14,7 +14,6 @@
 
   var ME = { tz: 'America/Edmonton', city: 'Edmonton, AB', lat: 53.5461, lon: -113.4938 };
   var visitorTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || ME.tz;
-  var US_TZ = /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Sitka|Nome|Adak|Menominee)|^Pacific\/Honolulu/;
 
   var el = function (side, part) { return panel.querySelector('[data-side="' + side + '"] [data-part="' + part + '"]'); };
 
@@ -87,14 +86,14 @@
     95: ['⛈️', 'Thunderstorm'], 96: ['⛈️', 'Thunderstorm'], 99: ['⛈️', 'Thunderstorm']
   };
 
-  function showWeather(side, data, useF) {
+  function showWeather(side, data) {
     var cur = data && data.current;
     if (!cur || typeof cur.temperature_2m !== 'number') return showNoWeather(side);
     var c = cur.temperature_2m;
     var info = CODES[cur.weather_code] || ['🌡️', 'Current conditions'];
     var icon = info[0];
     if (cur.is_day === 0 && (cur.weather_code === 0 || cur.weather_code === 1)) icon = '🌙';
-    var temp = useF ? Math.round(c * 9 / 5 + 32) + '°F' : Math.round(c) + '°C';
+    var temp = Math.round(c) + '°C';
     el(side, 'icon').textContent = icon;
     el(side, 'temp').textContent = temp;
     el(side, 'cond').textContent = info[1];
@@ -109,16 +108,16 @@
   }
   function toDisplay(w) { return { temperature_2m: w.temp, weather_code: w.code, is_day: w.isDay }; }
 
-  getJSON('/api/weather?me=1').then(function (d) { showWeather('me', { current: toDisplay(d) }, false); }).catch(function () { showNoWeather('me'); });
+  getJSON('/api/weather?me=1').then(function (d) { showWeather('me', { current: toDisplay(d) }); }).catch(function () { showNoWeather('me'); });
 
   if (visitorTz === ME.tz) {
     el('you', 'city').textContent = 'Edmonton area';
-    getJSON('/api/weather?me=1').then(function (d) { showWeather('you', { current: toDisplay(d) }, false); }).catch(function () { showNoWeather('you'); });
+    getJSON('/api/weather?me=1').then(function (d) { showWeather('you', { current: toDisplay(d) }); }).catch(function () { showNoWeather('you'); });
   } else if (tzCity) {
     getJSON('/api/weather?place=' + encodeURIComponent(tzCity))
       .then(function (d) {
         el('you', 'city').textContent = 'Near ' + d.name + (d.country ? ', ' + d.country : '');
-        showWeather('you', { current: toDisplay(d) }, US_TZ.test(visitorTz));
+        showWeather('you', { current: toDisplay(d) });
       })
       .catch(function () { showNoWeather('you'); });
   } else {
