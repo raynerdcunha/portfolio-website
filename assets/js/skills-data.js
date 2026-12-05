@@ -5,7 +5,7 @@
  * Rules (keep it honest — interviewers WILL ask):
  *  - Only list a skill if at least one project, job or course in `uses` backs it.
  *  - Node size = number of entries in `uses`. Add a use, the node grows.
- *  - Keep the total under ~25 skills so the graph stays readable.
+ *  - Keep the total under ~30 skills so the graph stays readable.
  */
 window.RD_SKILLS = {
   clusters: [
