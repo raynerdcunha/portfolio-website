@@ -15,6 +15,8 @@
   var wrap = document.querySelector('.skills');
   if (!data || !svg || !wrap) return;
 
+  var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var reduceMotion = Boolean(motionQuery && motionQuery.matches);
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var W = 820, H = 600;
   var info = document.querySelector('.skill-info');
@@ -170,8 +172,9 @@
     // gentle float on top of the physics position
     var pos = {};
     nodes.forEach(function (n) {
-      var fx = n.hub || n === dragNode ? 0 : Math.sin(t / 1400 + n.phase) * 2.5;
-      var fy = n.hub || n === dragNode ? 0 : Math.cos(t / 1700 + n.phase) * 2.5;
+      var still = reduceMotion || n.hub || n === dragNode;
+      var fx = still ? 0 : Math.sin(t / 1400 + n.phase) * 2.5;
+      var fy = still ? 0 : Math.cos(t / 1700 + n.phase) * 2.5;
       pos[n.id] = { x: n.x + fx, y: n.y + fy };
       nodeEls[n.id].setAttribute('transform', 'translate(' + pos[n.id].x.toFixed(1) + ' ' + pos[n.id].y.toFixed(1) + ')');
     });
@@ -193,13 +196,30 @@
   function loop(t) {
     if (alpha > 0.002 || dragNode) { step(Math.max(alpha, dragNode ? 0.3 : 0)); alpha *= 0.985; }
     draw(t);
-    if (onScreen && wrap.getAttribute('data-view') === 'graph') requestAnimationFrame(loop);
+    var settled = alpha <= 0.002 && !dragNode;
+    var idle = reduceMotion && settled;
+    if (onScreen && !document.hidden && !idle && wrap.getAttribute('data-view') === 'graph') requestAnimationFrame(loop);
     else running = false;
   }
   function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
-  function reheat(a) { alpha = Math.max(alpha, a); start(); }
+  function reheat(a) {
+    alpha = Math.max(alpha, a);
+    if (reduceMotion && !dragNode) {
+      for (var i = 0; i < 400 && alpha > 0.002; i++) { step(alpha); alpha *= 0.985; }
+      draw(0);
+      return;
+    }
+    start();
+  }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; if (onScreen) start(); }).observe(svg);
+  }
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+  if (motionQuery) {
+    var onMotionChange = function (e) { reduceMotion = e.matches; if (reduceMotion) draw(0); start(); };
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
   }
 
   /* ---------- Dragging nodes ---------- */
