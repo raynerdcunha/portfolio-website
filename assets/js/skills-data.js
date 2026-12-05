@@ -9,7 +9,7 @@ window.RD_SKILLS = {
 
   skills: [
     { id: 'python',  label: 'Python',     cluster: 'lang', uses: ['AI/ML research internship', 'DRA research', 'IEEE 33-bus dashboard', '124 LeetCode problems'] },
-    { id: 'js',      label: 'JS', cluster: 'lang', uses: ['IEEE 33-bus dashboard', 'FlameoShell web demo', 'LRT Reporter (2nd place)', 'Active-Ape extension', 'Portfolio site'] },
+    { id: 'js',      label: 'JavaScript', cluster: 'lang', uses: ['IEEE 33-bus dashboard', 'FlameoShell web demo', 'LRT Reporter (2nd place)', 'Active-Ape extension', 'Portfolio site'] },
     { id: 'c',       label: 'C / C++',    cluster: 'lang', uses: ['FlameoShell', 'IMU 3D Wheel (STM32)'] },
     { id: 'sql',     label: 'SQL',        cluster: 'lang', uses: ['IEEE 33-bus dashboard', '55 LeetCode SQL problems'] },
     { id: 'kotlin',  label: 'Kotlin',     cluster: 'lang', uses: ['Omakase or Not?'] },
