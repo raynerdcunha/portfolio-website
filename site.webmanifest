@@ -4,8 +4,8 @@
   "description": "Portfolio of Rayner Dcunha, Computer Engineering Co-Op student.",
   "start_url": "/",
   "display": "browser",
-  "theme_color": "#05060d",
-  "background_color": "#05060d",
+  "theme_color": "#0c0e11",
+  "background_color": "#0c0e11",
   "icons": [
     {
       "src": "/assets/images/icon-192.png",
