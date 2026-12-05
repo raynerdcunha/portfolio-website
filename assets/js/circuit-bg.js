@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
   var space = document.querySelector('.space');
-  if (!space) return;
+  if (!space || document.querySelector('.lost')) return;
   var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canvas = document.createElement('canvas');
   canvas.id = 'circuit-bg';
