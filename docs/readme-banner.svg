@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Rayner's Domain — portfolio of Rayner Dcunha">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Portfolio of Rayner Dcunha">
   <defs>
     <linearGradient id="grad" x1="0" x2="1">
       <stop offset="0" stop-color="#ff7a3d"/>
@@ -71,7 +71,7 @@
   <!-- text -->
   <text x="152" y="96" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" letter-spacing="3" fill="#ff7a3d">SYSTEM ONLINE · PORTFOLIO</text>
   <text x="152" y="122" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="13" fill="#7f8896">www.raynerdcunha.com</text>
-  <text x="70" y="200" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#eceff4">Rayner's <tspan fill="url(#grad)">Domain</tspan><tspan fill="#ff7a3d" font-weight="400">_<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/></tspan></text>
+  <text x="70" y="200" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#eceff4">Rayner <tspan fill="url(#grad)">Dcunha</tspan><tspan fill="#ff7a3d" font-weight="400">_<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/></tspan></text>
   <text x="72" y="240" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#a6aebb">Computer Engineering co-op · University of Alberta · AI/ML · Frontend · Backend</text>
 
 </svg>

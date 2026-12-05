@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.raynerdcunha.com"><img src="docs/readme-banner.svg" alt="Rayner's Domain — portfolio of Rayner Dcunha" width="100%"></a>
+  <a href="https://www.raynerdcunha.com"><img src="docs/readme-banner.svg" alt="Portfolio of Rayner Dcunha" width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,16 +8,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-0c0e11?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-0c0e11?style=flat-square&logo=css&logoColor=1572B6" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-0c0e11?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
-  <img src="https://img.shields.io/badge/GSAP-0c0e11?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP">
-  <img src="https://img.shields.io/badge/SVG%20%2F%20Canvas-0c0e11?style=flat-square&logo=svg&logoColor=FFB13B" alt="SVG / Canvas">
-  <img src="https://img.shields.io/badge/Google%20Apps%20Script-0c0e11?style=flat-square&logo=googleappsscript&logoColor=4285F4" alt="Google Apps Script">
-  <img src="https://img.shields.io/badge/Vercel-0c0e11?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
+  <img src="https://img.shields.io/badge/HTML5-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="JavaScript">
+  <img src="https://img.shields.io/badge/GSAP-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="GSAP">
+  <img src="https://img.shields.io/badge/SVG%20%2F%20Canvas-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="SVG / Canvas">
+  <img src="https://img.shields.io/badge/Google%20Apps%20Script-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="Google Apps Script">
+  <img src="https://img.shields.io/badge/Vercel-0c0e11?style=flat-square&labelColor=0c0e11&color=0c0e11&logoColor=white" alt="Vercel">
 </p>
 
-# Rayner's Domain: Portfolio Website
+# Portfolio Website
 
 The source code for [www.raynerdcunha.com](https://www.raynerdcunha.com), the personal portfolio of **Rayner Dcunha** (Computer Engineering Co-Op, University of Alberta).
 
@@ -183,7 +183,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for why th
 ## License
 
 - **Code** (HTML, CSS, JavaScript and the Apps Script): [MIT License](LICENSE). You're free to use, modify and share it. See [NOTICE.md](NOTICE.md) for exactly what it covers.
-- **Personal content**: the name, biography, experience, project descriptions, résumé, photos and "Rayner's Domain" / RD branding are **© 2026 Rayner Dcunha. All rights reserved.** They are not covered by the MIT License. Please replace them with your own.
+- **Personal content**: the name, biography, experience, project descriptions, résumé, photos and RD branding are **© 2026 Rayner Dcunha. All rights reserved.** They are not covered by the MIT License. Please replace them with your own.
 - **GSAP** in `assets/vendor/` is © GreenSock and is used under the [GSAP Standard License](https://gsap.com/standard-license), not the MIT License.
 
 If this repo helped you build your portfolio, a link back is appreciated but not required.
