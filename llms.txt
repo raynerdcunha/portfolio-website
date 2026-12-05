@@ -9,7 +9,7 @@
 - [Projects](https://www.raynerdcunha.com/projects): selected projects with GitHub and live links
 - [Skills](https://www.raynerdcunha.com/skills): interactive knowledge graph of Python, JavaScript, C, SQL, FastAPI, GNNs, LLM agents and more
 - [Contact](https://www.raynerdcunha.com/contact): Co-Op and internship inquiries for Spring/Summer 2027
-- [Resume (PDF)](https://www.raynerdcunha.com/resume): current resume
+- [Resume](https://www.raynerdcunha.com/resume): current resume to read page by page or download as a PDF
 
 ## Projects
 
