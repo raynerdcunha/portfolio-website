@@ -112,7 +112,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; color: var(--accent); }
 .taskbar::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 110px; z-index: -1; background: linear-gradient(var(--bg) 30%, transparent); }
 .taskbar__inner {
   pointer-events: auto; position: relative; max-width: 1240px; margin: 0 auto; height: 64px; padding: 0 10px 0 12px;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
   background: rgba(var(--bg-rgb), 0.55); border: 1px solid var(--line); border-radius: 18px;
   backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); transition: background-color .3s, box-shadow .3s;
@@ -150,10 +150,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; color: var(--accent); }
 }
 .taskbar__indicator::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-.taskbar__right { display: contents; }
-.taskbar__status { grid-column: 1; grid-row: 1; justify-self: start; padding-left: 10px; white-space: nowrap; }
-.taskbar__nav { grid-column: 2; grid-row: 1; }
-.taskbar__resume { grid-column: 3; grid-row: 1; justify-self: end; }
+.taskbar__right { display: flex; align-items: center; gap: 14px; }
 .taskbar__status { display: inline-flex; align-items: center; gap: 8px; font: 500 0.72rem var(--font-mono); color: var(--muted); letter-spacing: 0.04em; }
 .taskbar__resume {
   display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 18px; border-radius: 12px;
@@ -556,9 +553,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; color: var(--accent); }
 .tz-label span { color: var(--muted); letter-spacing: 0.04em; text-transform: none; }
 .tz-time { font: 600 1.55rem/1.15 var(--font-display); margin-top: 8px !important; font-variant-numeric: tabular-nums; }
 .tz-weather { display: flex; align-items: baseline; gap: 6px; margin-top: 6px !important; font-size: 0.84rem; color: var(--muted); white-space: nowrap; overflow: hidden; }
-.tz-icon { display: inline-flex; align-items: center; }
-.wx { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.wx .a2 { stroke: var(--accent-2); }
+.tz-icon { font-size: 1rem; }
 .tz-temp { font: 600 0.98rem var(--font-display); color: var(--text); }
 .tz-day { font: 500 0.7rem var(--font-mono); color: var(--dim); margin-top: 4px !important; }
 .tz-gap { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 0; font: 500 0.78rem var(--font-mono); color: var(--muted); }
