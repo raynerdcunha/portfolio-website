@@ -129,7 +129,7 @@
     };
   };
 
-  var startDelay = arrivedByWipe ? 0.4 : (root.classList.contains('is-loading') ? 0.8 : 0.1);
+  var startDelay = arrivedByWipe ? 0.4 : (root.classList.contains('is-loading') ? 1.9 : 0.1);
   var intro = gsap.timeline({ delay: startDelay, defaults: { ease: 'power3.out' } });
   if (seenPage) {
     // Already animated earlier in this tab: show everything as-is.

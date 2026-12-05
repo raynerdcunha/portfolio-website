@@ -12,7 +12,7 @@
   /* ---------- Loader: once per session ---------- */
   if (root.classList.contains('is-loading')) {
     try { sessionStorage.setItem('rd-loader-seen', '1'); } catch (e) {}
-    setTimeout(function () { root.classList.remove('is-loading'); }, 800);
+    setTimeout(function () { root.classList.remove('is-loading'); }, 1950);
   }
 
   /* ---------- Page transitions between internal pages ---------- */
