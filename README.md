@@ -3,8 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://www.raynerdcunha.com"><img src="https://img.shields.io/badge/Live-www.raynerdcunha.com-22e3ff?style=for-the-badge&logo=vercel&logoColor=white&labelColor=05060d" alt="Live site"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-a78bfa?style=for-the-badge&labelColor=05060d" alt="MIT License"></a>
+  <a href="https://www.raynerdcunha.com"><img src="https://img.shields.io/badge/Live-www.raynerdcunha.com-ff7a3d?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0c0e11" alt="Live site"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-4d8dff?style=for-the-badge&labelColor=0c0e11" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-0c0e11?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-0c0e11?style=flat-square&logo=css&logoColor=1572B6" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-0c0e11?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript">
+  <img src="https://img.shields.io/badge/GSAP-0c0e11?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP">
+  <img src="https://img.shields.io/badge/SVG%20%2F%20Canvas-0c0e11?style=flat-square&logo=svg&logoColor=FFB13B" alt="SVG / Canvas">
+  <img src="https://img.shields.io/badge/Google%20Apps%20Script-0c0e11?style=flat-square&logo=googleappsscript&logoColor=4285F4" alt="Google Apps Script">
+  <img src="https://img.shields.io/badge/Vercel-0c0e11?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
 </p>
 
 # Rayner's Domain: Portfolio Website
