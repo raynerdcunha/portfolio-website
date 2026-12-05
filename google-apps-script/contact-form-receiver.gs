@@ -1,5 +1,5 @@
 /**
- * Rayner's Domain — contact form receiver (Google Apps Script)
+ * Contact form receiver (Google Apps Script)
  *
  * What it does when someone presses "Send message" on the website:
  *   1. Emails the message to DELIVER_TO (or this account's inbox if left blank).

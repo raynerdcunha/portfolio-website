@@ -1,6 +1,6 @@
 # Rayner Dcunha
 
-> Rayner Dcunha is a Computer Engineering Co-Op student at the University of Alberta building ML systems, full-stack web apps and systems software. He is looking for a Co-Op/internship starting Spring/Summer 2027. This site, Rayner's Domain, is his personal portfolio.
+> Rayner Dcunha is a Computer Engineering Co-Op student at the University of Alberta building ML systems, full-stack web apps and systems software. He is looking for a Co-Op/internship starting Spring/Summer 2027. This site is his personal portfolio.
 
 ## Pages
 
