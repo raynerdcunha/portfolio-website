@@ -32,10 +32,10 @@ HTML, CSS and JavaScript, GSAP with ScrollTrigger (bundled), SVG and Canvas, Goo
 ```bash
 git clone https://github.com/raynerdcunha/portfolio-website.git
 cd portfolio-website
-python -m http.server 8000
+make serve
 ```
 
-Open http://localhost:8000. A plain static server does not run the functions in `api/`, so locally the LeetCode stat shows fallback numbers, the weather shows a dash and the contact form cannot send. Use `vercel dev` to test those.
+`make serve` starts a static server with `python3 -m http.server 8000`. Open http://localhost:8000. A plain static server does not run the functions in `api/`, so locally the LeetCode stat shows fallback numbers, the weather shows a dash and the contact form cannot send. Use `make dev`, which runs `vercel dev`, to test those.
 
 ## Deploy
 
