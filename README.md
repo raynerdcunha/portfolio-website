@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://raynerdcunha.vercel.app"><img src="docs/readme-banner.svg" alt="Portfolio of Rayner Dcunha" width="100%"></a>
+  <a href="https://raynerdcunha.vercel.app"><img src="docs/readme-banner.svg" alt="Portfolio of Portfolio owner" width="100%"></a>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 # Portfolio Website
 
-The source code for [raynerdcunha.vercel.app](https://raynerdcunha.vercel.app), the personal portfolio of Rayner Dcunha, a Computer Engineering Co-Op student at the University of Alberta.
+The source code for [raynerdcunha.vercel.app](https://raynerdcunha.vercel.app), the personal portfolio of Portfolio owner, a Computer Engineering Co-Op student at the University of Alberta.
 
 It is a multi-page static site with a light and a dark theme, built with no framework and no build step. Three small Vercel serverless functions handle the contact form, a live LeetCode stat and the weather panel.
 
@@ -43,4 +43,4 @@ Import the repo into Vercel with the framework preset set to Other and no build 
 
 ## License
 
-The code (HTML, CSS, JavaScript and the Apps Script) is under the [MIT License](LICENSE). The name, biography, experience, project descriptions, resume, photos and RD branding are © 2026 Rayner Dcunha, all rights reserved. GSAP in `assets/vendor/` is © GreenSock and used under the GSAP Standard License.
+The code (HTML, CSS, JavaScript and the Apps Script) is under the [MIT License](LICENSE). The name, biography, experience, project descriptions, resume, photos and RD branding are © 2026 Portfolio owner, all rights reserved. GSAP in `assets/vendor/` is © GreenSock and used under the GSAP Standard License.

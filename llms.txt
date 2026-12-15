@@ -1,6 +1,6 @@
-# Rayner Dcunha
+# Portfolio owner
 
-> Rayner Dcunha is a Computer Engineering Co-Op student (Software Option) at the University of Alberta in Edmonton, Canada. He builds ML systems, full-stack web apps and systems software in Python, JavaScript, C, SQL and Kotlin. He is seeking a software or ML Co-Op / internship starting Spring/Summer 2027.
+> Portfolio owner is a Computer Engineering Co-Op student (Software Option) at the University of Alberta in Edmonton, Canada. He builds ML systems, full-stack web apps and systems software in Python, JavaScript, C, SQL and Kotlin. He is seeking a software or ML Co-Op / internship starting Spring/Summer 2027.
 
 ## Pages
 
