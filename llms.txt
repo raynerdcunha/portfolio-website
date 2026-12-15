@@ -1,15 +1,15 @@
-# Portfolio owner
+# Rayner Dcunha
 
-> Portfolio owner is a Computer Engineering Co-Op student (Software Option) at the University of Alberta in Edmonton, Canada. He builds ML systems, full-stack web apps and systems software in Python, JavaScript, C, SQL and Kotlin. He is seeking a software or ML Co-Op / internship starting Spring/Summer 2027.
+> Rayner Dcunha is a Computer Engineering Co-Op student (Software Option) at the University of Alberta in Edmonton, Canada. He builds ML systems, full-stack web apps and systems software in Python, JavaScript, C, SQL and Kotlin. He is seeking a software or ML Co-Op / internship starting Spring/Summer 2027.
 
 ## Pages
 
-- [Home](https://raynerdcunha.vercel.app/): overview, current focus and profile links
-- [Experience](https://raynerdcunha.vercel.app/experience): AI/ML Research Assistant Intern and Research Assistant (Dean's Research Award) at the University of Alberta, plus leadership roles
-- [Projects](https://raynerdcunha.vercel.app/projects): six projects with GitHub and live links
-- [Skills](https://raynerdcunha.vercel.app/skills): interactive graph of Python, JavaScript, C, SQL, Kotlin, FastAPI, Node.js, GNNs, LLM agents and more
-- [Contact](https://raynerdcunha.vercel.app/contact): Co-Op / internship inquiries for Spring/Summer 2027
-- [Resume](https://raynerdcunha.vercel.app/resume): current resume, viewable online or as a PDF
+- [Home](https://www.raynerdcunha.com/): overview, current focus and profile links
+- [Experience](https://www.raynerdcunha.com/experience): AI/ML Research Assistant Intern and Research Assistant (Dean's Research Award) at the University of Alberta, plus leadership roles
+- [Projects](https://www.raynerdcunha.com/projects): six projects with GitHub and live links
+- [Skills](https://www.raynerdcunha.com/skills): interactive graph of Python, JavaScript, C, SQL, Kotlin, FastAPI, Node.js, GNNs, LLM agents and more
+- [Contact](https://www.raynerdcunha.com/contact): Co-Op / internship inquiries for Spring/Summer 2027
+- [Resume](https://www.raynerdcunha.com/resume): current resume, viewable online or as a PDF
 
 ## Projects
 

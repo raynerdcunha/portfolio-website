@@ -1,8 +1,8 @@
-const OWNER_NAME = 'Portfolio owner';
+const OWNER_NAME = 'Rayner Dcunha';
 
 const DELIVER_TO = '';
 const REPLY_TO_FOR_VISITORS = '';
-const SITE_URL = 'https://raynerdcunha.vercel.app';
+const SITE_URL = 'https://www.raynerdcunha.com';
 const SEND_CONFIRMATION = true;
 const DAILY_LIMIT = 40;
 const TIME_ZONE = 'America/Edmonton';
