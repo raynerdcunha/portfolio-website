@@ -1,4 +1,4 @@
-const OWNER_NAME = 'Portfolio owner';
+const OWNER_NAME = 'Rayner Dcunha';
 
 const DELIVER_TO = '';
 const REPLY_TO_FOR_VISITORS = '';
