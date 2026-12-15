@@ -1,6 +1,5 @@
-const ME = { name: 'Edmonton', country: 'CA', lat: 53.5461, lon: -113.4938 };
 const PLACE_RE = /^[\p{L}][\p{L} .'’-]{0,59}$/u;
-const ALLOWED = new Set(['me', 'place']);
+const ALLOWED = new Set(['place']);
 const TTL_MS = 10 * 60 * 1000;
 const MAX_ENTRIES = 200;
 const memo = new Map();
@@ -63,26 +62,19 @@ module.exports = async function handler(req, res) {
     if (req.headers['sec-fetch-site'] === 'cross-site') return res.status(403).json({ error: 'Forbidden' });
     const q = req.query || {};
     if (Object.keys(q).some((k) => !ALLOWED.has(k))) return res.status(400).json({ error: 'Invalid query' });
-    const hasMe = Object.prototype.hasOwnProperty.call(q, 'me');
-    const hasPlace = Object.prototype.hasOwnProperty.call(q, 'place');
-    if (hasMe === hasPlace) return res.status(400).json({ error: 'Specify exactly one of me or place' });
-    if (hasMe && q.me !== '1') return res.status(400).json({ error: 'Invalid me parameter' });
-    if (hasPlace && (typeof q.place !== 'string' || !PLACE_RE.test(q.place.trim()))) return res.status(400).json({ error: 'Invalid place' });
-    const key = hasMe ? 'me' : q.place.trim().toLowerCase();
-    const cached = key && recall(key);
+    if (typeof q.place !== 'string' || !PLACE_RE.test(q.place.trim())) return res.status(400).json({ error: 'Invalid place' });
+    const key = q.place.trim().toLowerCase();
+    const cached = recall(key);
     if (cached) {
       res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=1800');
       return res.status(200).json(cached);
     }
-    let place = ME;
-    if (hasPlace) {
-      if (lookupLimited(clientIp(req))) return res.status(429).json({ error: 'Too many requests' });
-      const name = q.place.trim();
-      const g = await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=' + encodeURIComponent(name));
-      const hit = g && g.results && g.results[0];
-      if (!hit) return res.status(404).json({ error: 'Place not found' });
-      place = { name: hit.name, country: hit.country_code || '', lat: hit.latitude, lon: hit.longitude };
-    }
+    if (lookupLimited(clientIp(req))) return res.status(429).json({ error: 'Too many requests' });
+    const name = q.place.trim();
+    const g = await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=' + encodeURIComponent(name));
+    const hit = g && g.results && g.results[0];
+    if (!hit) return res.status(404).json({ error: 'Place not found' });
+    const place = { name: hit.name, country: hit.country_code || '', lat: hit.latitude, lon: hit.longitude };
     const w = await current(place.lat, place.lon);
     const out = { name: place.name, country: place.country, temp: w.temp, code: w.code, isDay: w.isDay };
     remember(key, out);

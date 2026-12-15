@@ -44,6 +44,8 @@ cd portfolio-website
 make serve
 ```
 
+Prerequisites: Python 3 for `make serve`, and Node.js (for `npx`) for `make dev`.
+
 ### Make targets
 
 | Target | Command | Use |
