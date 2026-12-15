@@ -44,7 +44,14 @@ cd portfolio-website
 make serve
 ```
 
-`make serve` starts a static server with `python3 -m http.server 8000`. Open http://localhost:8000. A plain static server does not run the functions in `api/`, so locally the LeetCode stat shows fallback numbers, the weather shows a dash and the contact form cannot send. Use `make dev`, which runs `vercel dev`, to test those.
+### Make targets
+
+| Target | Command | Use |
+| --- | --- | --- |
+| `make serve` | `python3 -m http.server 8000` | Serve the static pages at http://localhost:8000 |
+| `make dev` | `npx vercel dev` | Serve the pages and run the `api/` functions like Vercel does |
+
+`make serve` runs no `api/` functions. The LeetCode stat keeps its built-in numbers, the weather panel shows `-` with "Weather unavailable", and the contact form shows an error instead of sending. `make dev` needs Node.js and the Vercel CLI, which `npx` fetches. It may ask you to log in and link a Vercel project the first time it runs. The contact function still needs `CONTACT_SCRIPT_URL` set in the environment to forward messages.
 
 ## Deploy
 
