@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://www.raynerdcunha.com"><img src="docs/readme-banner.svg" alt="Portfolio of Rayner Dcunha" width="100%"></a>
+  <a href="https://raynerdcunha.vercel.app"><img src="docs/readme-banner.svg" alt="Portfolio of Rayner Dcunha" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.raynerdcunha.com"><img src="https://img.shields.io/badge/Live-www.raynerdcunha.com-ff7a3d?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0c0e11" alt="Live site"></a>
+  <a href="https://raynerdcunha.vercel.app"><img src="https://img.shields.io/badge/Live-raynerdcunha.vercel.app-ff7a3d?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0c0e11" alt="Live site"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-4d8dff?style=for-the-badge&labelColor=0c0e11" alt="MIT License"></a>
 </p>
 
@@ -19,7 +19,7 @@
 
 # Portfolio Website
 
-The source code for [www.raynerdcunha.com](https://www.raynerdcunha.com), the personal portfolio of Rayner Dcunha, a Computer Engineering Co-Op student at the University of Alberta.
+The source code for [raynerdcunha.vercel.app](https://raynerdcunha.vercel.app), the personal portfolio of Rayner Dcunha, a Computer Engineering Co-Op student at the University of Alberta.
 
 It is a multi-page static site with a light and a dark theme, built with no framework and no build step. Three small Vercel serverless functions handle the contact form, a live LeetCode stat and the weather panel.
 
