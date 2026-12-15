@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://raynerdcunha.vercel.app"><img src="docs/readme-banner.svg" alt="Portfolio of Portfolio owner" width="100%"></a>
+  <a href="https://raynerdcunha.vercel.app"><img src="docs/readme-banner.svg" alt="Portfolio website" width="100%"></a>
 </p>
 
 <p align="center">
