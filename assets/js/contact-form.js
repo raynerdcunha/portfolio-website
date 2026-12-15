@@ -7,7 +7,8 @@
   var status = form.querySelector('.form-status');
   var submitBtn = form.querySelector('button[type="submit"]');
   var submitHtml = submitBtn.innerHTML;
-  var FALLBACK_EMAIL = 'rdcunha@ualberta.ca';
+  var mailLink = document.querySelector('a[href^="mailto:"]');
+  var FALLBACK_EMAIL = mailLink ? mailLink.getAttribute('href').replace(/^mailto:/, '') : '';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var ERRORS = {
     slow_down: 'You just sent a message. Please wait a couple of minutes before sending another.',

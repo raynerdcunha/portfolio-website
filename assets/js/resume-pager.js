@@ -46,7 +46,7 @@
       if (n > 1) fig.hidden = true;
       var canvas = document.createElement('canvas');
       canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', 'Rayner Dcunha\'s resume, page ' + n + ' of ' + total);
+      canvas.setAttribute('aria-label', 'Portfolio owner\'s resume, page ' + n + ' of ' + total);
       var cap = document.createElement('figcaption');
       cap.textContent = 'Page ' + n + ' / ' + total;
       fig.appendChild(canvas);
