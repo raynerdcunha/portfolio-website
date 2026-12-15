@@ -41,7 +41,7 @@ describe('api/weather.js', () => {
 
   it('rejects non-GET requests with 405 and an Allow header', async () => {
     const res = mockRes();
-    await handler({ method: 'POST', query: { me: '1' }, headers: {} }, res);
+    await handler({ method: 'POST', query: { place: 'Testville' }, headers: {} }, res);
     assert.equal(res.statusCode, 405);
     assert.equal(res.headers.allow, 'GET');
     assert.deepEqual(res.body, { error: 'Method not allowed' });
@@ -51,39 +51,21 @@ describe('api/weather.js', () => {
     const fetchMock = routed();
     globalThis.fetch = fetchMock;
     const res = mockRes();
-    await handler(getReq({ me: '1' }, { 'sec-fetch-site': 'cross-site' }), res);
+    await handler(getReq({ place: 'Testville' }, { 'sec-fetch-site': 'cross-site' }), res);
     assert.equal(res.statusCode, 403);
     assert.equal(fetchMock.calls.length, 0);
   });
 
-  it('rejects unknown query keys so clients cannot supply coordinates', async () => {
+  it('rejects unknown query keys so clients cannot supply coordinates or the removed home lookup', async () => {
     const fetchMock = routed();
     globalThis.fetch = fetchMock;
-    for (const query of [{ lat: '1', lon: '2' }, { latitude: '1', longitude: '2' }, { me: '1', lat: '1' }]) {
+    for (const query of [{ lat: '1', lon: '2' }, { latitude: '1', longitude: '2' }, { me: '1' }, { me: '1', place: 'Testville' }]) {
       const res = mockRes();
       await handler(getReq(query), res);
       assert.equal(res.statusCode, 400, JSON.stringify(query));
       assert.deepEqual(res.body, { error: 'Invalid query' });
     }
     assert.equal(fetchMock.calls.length, 0);
-  });
-
-  it('requires exactly one of me or place', async () => {
-    globalThis.fetch = routed();
-    for (const query of [{}, { me: '1', place: 'Testville' }]) {
-      const res = mockRes();
-      await handler(getReq(query), res);
-      assert.equal(res.statusCode, 400, JSON.stringify(query));
-      assert.deepEqual(res.body, { error: 'Specify exactly one of me or place' });
-    }
-  });
-
-  it('rejects an me value other than 1', async () => {
-    globalThis.fetch = routed();
-    const res = mockRes();
-    await handler(getReq({ me: 'yes' }), res);
-    assert.equal(res.statusCode, 400);
-    assert.deepEqual(res.body, { error: 'Invalid me parameter' });
   });
 
   for (const place of ['', '   ', 'Town 2', '<b>Town</b>', 'a'.repeat(61), 'Town;DROP']) {
@@ -104,32 +86,17 @@ describe('api/weather.js', () => {
     assert.deepEqual(res.body, { error: 'Invalid place' });
   });
 
-  it('returns current conditions for me without exposing coordinates', async () => {
-    const fetchMock = routed();
-    globalThis.fetch = fetchMock;
-    const res = mockRes();
-    await handler(getReq({ me: '1' }), res);
-    assert.equal(res.statusCode, 200);
-    assert.deepEqual(Object.keys(res.body).sort(), ['code', 'country', 'isDay', 'name', 'temp']);
-    assert.equal(res.body.temp, 12.5);
-    assert.equal(res.body.code, 3);
-    assert.equal(res.body.isDay, 1);
-    assert.equal(res.headers['cache-control'], CACHE_OK);
-    assert.equal(fetchMock.calls.length, 1);
-    assert.ok(fetchMock.calls[0].url.includes(FORECAST));
-    assert.ok(!fetchMock.calls[0].url.includes(GEOCODER));
-  });
-
-  it('serves a repeated me lookup from cache', async () => {
-    const fetchMock = routed();
+  it('serves a repeated place lookup from cache', async () => {
+    const fetchMock = routed([{ name: 'Testville', country_code: 'XX', latitude: 10.25, longitude: -20.5 }]);
     globalThis.fetch = fetchMock;
     const first = mockRes();
     const second = mockRes();
-    await handler(getReq({ me: '1' }), first);
-    await handler(getReq({ me: '1' }), second);
+    await handler(getReq({ place: 'Testville' }), first);
+    await handler(getReq({ place: 'testville' }), second);
     assert.equal(second.statusCode, 200);
     assert.deepEqual(second.body, first.body);
-    assert.equal(fetchMock.calls.length, 1);
+    assert.equal(second.headers['cache-control'], CACHE_OK);
+    assert.equal(fetchMock.calls.length, 2);
   });
 
   it('geocodes a place and forecasts from the geocoder result only', async () => {
@@ -138,10 +105,13 @@ describe('api/weather.js', () => {
     const res = mockRes();
     await handler(getReq({ place: 'Testville' }), res);
     assert.equal(res.statusCode, 200);
+    assert.deepEqual(Object.keys(res.body).sort(), ['code', 'country', 'isDay', 'name', 'temp']);
     assert.deepEqual(res.body, { name: 'Testville', country: 'XX', temp: 12.5, code: 3, isDay: 1 });
+    assert.equal(res.headers['cache-control'], CACHE_OK);
     assert.equal(fetchMock.calls.length, 2);
     assert.ok(fetchMock.calls[0].url.includes(GEOCODER));
     assert.ok(fetchMock.calls[0].url.includes('name=Testville'));
+    assert.ok(fetchMock.calls[1].url.includes(FORECAST));
     assert.ok(fetchMock.calls[1].url.includes('latitude=10.25&longitude=-20.5'));
   });
 
@@ -186,16 +156,6 @@ describe('api/weather.js', () => {
     assert.equal(other.statusCode, 404);
   });
 
-  it('does not count me requests against the place lookup limit', async () => {
-    globalThis.fetch = routed([]);
-    for (let i = 0; i < 20; i += 1) {
-      await handler(getReq({ place: `Town${'ABCDEFGHIJKLMNOPQRST'[i]}` }), mockRes());
-    }
-    const res = mockRes();
-    await handler(getReq({ me: '1' }), res);
-    assert.equal(res.statusCode, 200);
-  });
-
   it('returns 502 with a short cache when the geocoder request fails', async () => {
     globalThis.fetch = mockFetch(() => {
       throw new Error('network down');
@@ -208,17 +168,23 @@ describe('api/weather.js', () => {
   });
 
   it('returns 502 when the forecast responds with an error status', async () => {
-    globalThis.fetch = mockFetch(() => jsonResponse({}, 500));
+    globalThis.fetch = mockFetch((url) => {
+      if (url.includes(GEOCODER)) return jsonResponse({ results: [{ name: 'Testville', latitude: 1, longitude: 2 }] });
+      return jsonResponse({}, 500);
+    });
     const res = mockRes();
-    await handler(getReq({ me: '1' }), res);
+    await handler(getReq({ place: 'Testville' }), res);
     assert.equal(res.statusCode, 502);
     assert.deepEqual(res.body, { error: 'Weather unavailable' });
   });
 
   it('returns 502 when the forecast has no numeric temperature', async () => {
-    globalThis.fetch = mockFetch(() => jsonResponse({ current: { temperature_2m: 'warm' } }));
+    globalThis.fetch = mockFetch((url) => {
+      if (url.includes(GEOCODER)) return jsonResponse({ results: [{ name: 'Testville', latitude: 1, longitude: 2 }] });
+      return jsonResponse({ current: { temperature_2m: 'warm' } });
+    });
     const res = mockRes();
-    await handler(getReq({ me: '1' }), res);
+    await handler(getReq({ place: 'Testville' }), res);
     assert.equal(res.statusCode, 502);
     assert.deepEqual(res.body, { error: 'Weather unavailable' });
   });
