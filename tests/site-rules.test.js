@@ -6,7 +6,6 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'tests']);
 const SKIP_FILES = new Set(['LICENSE']);
-const BANNED = [/Rayner Dcunha/, /raynerdcunha\.com/i];
 
 function walk(dir, out) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -23,15 +22,8 @@ function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8');
 }
 
-test('no real name or personal domain in site files except LICENSE', () => {
-  const offenders = [];
-  for (const file of walk(ROOT, [])) {
-    const text = fs.readFileSync(file, 'utf8');
-    for (const pattern of BANNED) {
-      if (pattern.test(text)) offenders.push(path.relative(ROOT, file) + ' matches ' + pattern);
-    }
-  }
-  assert.deepEqual(offenders, []);
+test('canonical URL on the home page uses the personal domain', () => {
+  assert.match(read('index.html'), /<link rel="canonical" href="https:\/\/www\.raynerdcunha\.com\/"/);
 });
 
 test('weather API has no hard-coded home coordinates or label', () => {
