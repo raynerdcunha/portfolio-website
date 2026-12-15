@@ -25,7 +25,7 @@ It is a multi-page static site with a light and a dark theme, built with no fram
 
 ## Stack
 
-HTML, CSS and JavaScript, GSAP with ScrollTrigger (bundled), SVG and Canvas, Google Apps Script for contact email delivery, and Vercel for hosting.
+HTML, CSS and JavaScript, GSAP with ScrollTrigger and pdf.js for the resume viewer (both bundled), SVG and Canvas, Google Apps Script for contact email delivery, and Vercel for hosting.
 
 ## Run it locally
 
@@ -43,4 +43,4 @@ Import the repo into Vercel with the framework preset set to Other and no build 
 
 ## License
 
-The code (HTML, CSS, JavaScript and the Apps Script) is under the [MIT License](LICENSE). The name, biography, experience, project descriptions, resume, photos and RD branding are © 2026 Rayner Dcunha, all rights reserved. GSAP in `assets/vendor/` is © GreenSock and used under the GSAP Standard License.
+The code (HTML, CSS, JavaScript and the Apps Script) is under the [MIT License](LICENSE). The name, biography, experience, project descriptions, resume, photos and RD branding are © 2026 Rayner Dcunha, all rights reserved. GSAP in `assets/vendor/` is © GreenSock and used under the GSAP Standard License. pdf.js in `assets/vendor/` is licensed under the Apache License 2.0 (see `assets/vendor/pdfjs-LICENSE.txt`).
