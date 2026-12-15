@@ -55,7 +55,12 @@ make serve
 
 ## Deploy
 
-Import the repo into Vercel with the framework preset set to Other and no build command. Set the `CONTACT_SCRIPT_URL` environment variable to the web app URL of `google-apps-script/contact-form-receiver.gs`. Optionally set `CONTACT_SHARED_SECRET` in Vercel and `SHARED_SECRET` in the script properties.
+1. Import the repo into Vercel with the framework preset set to Other and no build command.
+2. Deploy `google-apps-script/contact-form-receiver.gs` as a Google Apps Script web app. Mail is sent to the script owner's address, and the script posts a confirmation to the visitor.
+3. In the Vercel project, set `CONTACT_SCRIPT_URL` to the web app URL from step 2. Without it, `api/contact.js` returns 503 and the form cannot send.
+4. Optional: set a shared secret. Put the same value in Vercel as `CONTACT_SHARED_SECRET` and in the script's properties as `SHARED_SECRET`. The script rejects requests whose `token` does not match only when `SHARED_SECRET` is set.
+
+`.vercelignore` leaves out `google-apps-script/`, `docs/` and this README from the deployed site.
 
 ## License
 
