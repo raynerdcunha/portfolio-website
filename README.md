@@ -24,7 +24,17 @@ The site uses no framework and no build step. Every page is plain HTML, CSS and 
 
 ## Stack
 
-HTML, CSS and JavaScript, GSAP with ScrollTrigger (bundled), SVG and Canvas, Google Apps Script for contact email delivery, and Vercel for hosting.
+HTML, CSS and JavaScript on the front end. GSAP with ScrollTrigger and pdf.js are vendored in `assets/vendor/`, and the graphics use SVG and Canvas. The three API functions are Node.js on Vercel. Contact emails are delivered by a Google Apps Script web app.
+
+## Layout
+
+- `index.html`, `experience/`, `projects/`, `skills/`, `resume/`, `contact/`, `404.html`: the pages
+- `assets/css/` and `assets/js/`: styles and page scripts
+- `assets/vendor/`: bundled GSAP and pdf.js
+- `assets/fonts/`, `assets/images/`, `assets/resume/`: fonts, images and the resume PDF
+- `api/`: `contact.js`, `leetcode.js`, `weather.js`, and `not-found.js`, which answers any other `/api/*` path with a 404
+- `google-apps-script/contact-form-receiver.gs`: the script the contact function forwards to
+- `vercel.json`: clean URLs, rewrites for unknown `/api` paths, and security and cache headers
 
 ## Run it locally
 
