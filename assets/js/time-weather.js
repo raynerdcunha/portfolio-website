@@ -4,7 +4,7 @@
   var panel = document.querySelector('.tz-panel');
   if (!panel) return;
 
-  var ME = { tz: 'America/Edmonton', city: 'Edmonton, AB', lat: 53.5461, lon: -113.4938 };
+  var ME = { tz: 'America/Edmonton' };
   var visitorTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || ME.tz;
 
   var el = function (side, part) { return panel.querySelector('[data-side="' + side + '"] [data-part="' + part + '"]'); };
@@ -96,12 +96,9 @@
   }
   function toDisplay(w) { return { temperature_2m: w.temp, weather_code: w.code, is_day: w.isDay }; }
 
-  getJSON('/api/weather?me=1').then(function (d) { showWeather('me', { current: toDisplay(d) }); }).catch(function () { showNoWeather('me'); });
+  showNoWeather('me');
 
-  if (visitorTz === ME.tz) {
-    el('you', 'city').textContent = 'Edmonton area';
-    getJSON('/api/weather?me=1').then(function (d) { showWeather('you', { current: toDisplay(d) }); }).catch(function () { showNoWeather('you'); });
-  } else if (tzCity) {
+  if (tzCity) {
     getJSON('/api/weather?place=' + encodeURIComponent(tzCity))
       .then(function (d) {
         el('you', 'city').textContent = 'Near ' + d.name + (d.country ? ', ' + d.country : '');

@@ -1,3 +1,5 @@
 google-apps-script/
 docs/
 README.md
+tests/
+Makefile
